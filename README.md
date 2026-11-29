@@ -58,6 +58,8 @@
 https://cdn.jsdelivr.net/gh/crhywun/g1-acq@v7.13.0/g1-acq-ultra-discount.sgmodule
 ```
 
+**模块安装后使用的 SKU 管理页地址：** <https://one.google.com/g1-sku-report>
+
 1. 在小火箭 **配置页 → 模块** 中添加上面的模块链接并安装。
 2. 启用 **G1 ACQ SKU 管理**；已安装旧版 G1 模块或其他 G1 改写副本时，将旧副本关闭，只保留一个改写入口。
 3. 回到当前配置的 **HTTPS 解密**，确认 hostname 列表包含 `one.google.com`；模块会通过 `%APPEND%` 自动追加该域名。
@@ -67,7 +69,13 @@ https://cdn.jsdelivr.net/gh/crhywun/g1-acq@v7.13.0/g1-acq-ultra-discount.sgmodul
 
 ### 第 5 步：进入 SKU 管理页，点击模板应用
 
-1. 在同一手机的 Safari 打开 **[SKU 管理页](https://one.google.com/g1-sku-report)**。
+**复制下面的完整地址，在安装模块的同一手机上用 Safari 打开：**
+
+```text
+https://one.google.com/g1-sku-report
+```
+
+1. 保持小火箭连接，在 Safari 地址栏粘贴上面的完整地址，进入 **SKU 管理页**。
 2. 确认页面显示 **本机脚本已接管 · v7.13.0**。
 3. 找到 **预制映射模板**，点击所需卡片的 **应用模板**，等待保存成功提示。
 4. 重新进入 **Google App（彩色 G 图标）→ Google One 管理** 中对应的方案页：1 元 Pro 模板核对 Pro / AI 月付方案，土区模板核对 20TB 或 30TB 方案。
