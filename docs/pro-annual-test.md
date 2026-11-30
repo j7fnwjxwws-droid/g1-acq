@@ -1,6 +1,6 @@
 # Google One SKU 管理、Pro 12个月优惠测试与采集
 
-**v7.13.0 主模块为 G1 ACQ SKU 管理，响应运行版本为 `g1-acq-v7.13-mappings`。** [本地报告](https://one.google.com/g1-sku-report)保留五套预制映射模板：1 元 Pro · 月付源核对、土区 20TB、土区 30TB、Ultra 75p、2TB / Pro 12个月 90p。**1 元 Pro 模板改用两条月付 `exact`：旧 Pro 月付 `g1.ios.2tb.ai.m` 与已采集的 AI 月付候选 `g1.ios.ai.2tb.m.ip_3mo_75p.acq`，均指向裸 `com.google.gemini.2tb.ai.m.3month_ip_99p`。** 新候选尚缺官方 iOS 同字段绑定和实机身份，套餐归属待核对；模板名称不是价格保证，金额、周期、可售状态看本次购买面板。安装升级保留已有配置，还需在报告点击 **应用模板**。同次保存仅停用仍启用的旧 2TB 前缀 → 同一 Gemini 目标和旧 exact 20TB → 同一 Gemini 目标，保留其他目标、ID、顺序与历史，再合并启用两条月付 exact；土区 20TB / 30TB 原模板保持独立。重新进入实际提供的 **Pro / AI 月付方案页** 后，下一次 `/ai?` 响应使用新规则；五张卡片按当前配置与执行版本显示本模板及每源命中数，零命中、未应用、等待分开。HTTP 改写不证明购买调用或面板已出现。手动编辑、启停、恢复默认、采集源预填和 SKU 候选输入保持。
+**v7.14.0 主模块为 G1 ACQ SKU 管理，响应运行版本为 `g1-acq-v7.14-mappings`。** [本地报告](https://one.google.com/g1-sku-report)保留五套预制映射模板：1 元 Pro · 月付源核对、土区 20TB、土区 30TB、Ultra 75p、2TB / Pro 12个月 90p。**1 元 Pro 模板改用两条月付 `exact`：旧 Pro 月付 `g1.ios.2tb.ai.m` 与已采集的 AI 月付候选 `g1.ios.ai.2tb.m.ip_3mo_75p.acq`，均指向裸 `com.google.gemini.2tb.ai.m.3month_ip_99p`。** 新候选尚缺官方 iOS 同字段绑定和实机身份，套餐归属待核对；模板名称不是价格保证，金额、周期、可售状态看本次购买面板。安装升级保留已有配置，还需在报告点击 **应用模板**。同次保存仅停用仍启用的旧 2TB 前缀 → 同一 Gemini 目标和旧 exact 20TB → 同一 Gemini 目标，保留其他目标、ID、顺序与历史，再合并启用两条月付 exact；土区 20TB / 30TB 原模板保持独立。重新进入实际提供的 **Pro / AI 月付方案页** 后，下一次 `/ai?` 响应使用新规则；五张卡片按当前配置与执行版本显示本模板及每源命中数，零命中、未应用、等待分开。HTTP 改写不证明购买调用或面板已出现。手动编辑、启停、恢复默认、采集源预填和 SKU 候选输入保持。
 
 默认 `discount75` 保留原三条映射：20TB / 30TB 三个月 75p 与 2TB 目标 `g1.2tb.ai.12months_ip_90p`（无 `.acq`）；应用模板或手动保存后为 `custom`，即使模板与默认目标相同。**75p = 75% off、实付 25%、2.5折**；本版命中行 `fallback=false`。历史试用映射来自 [GitHub PR #3](https://github.com/crhywun/g1-acq/pull/3)，贡献者 [@cehomecambodia-lang](https://github.com/cehomecambodia-lang) 提供了 20TB / 30TB Ultra 1个月免费试用 SKU 与三个月 90p 备用方案，其历史含义保留。
 
@@ -13,25 +13,27 @@
 **G1 ACQ SKU 管理 — 五套预制模板与本地手动映射，保留默认 75p 与 2TB 目标**
 
 ```text
-https://cdn.jsdelivr.net/gh/crhywun/g1-acq@v7.13.0/g1-acq-ultra-discount.sgmodule
+https://gitlab.com/crhywun/g1-acq/-/raw/v7.14.0/g1-acq-ultra-discount.sgmodule
 ```
 
 | 项目 | 当前主入口 |
 |---|---|
 | 当前模式 | 默认 `discount75`；应用模板或手动保存后 `custom` |
 | 响应脚本 | [g1-acq-discount.js](../g1-acq-discount.js)，与 [g1-acq.js](../g1-acq.js) 实现相同 |
-| 响应运行版本 | `g1-acq-v7.13-mappings` |
+| 响应运行版本 | `g1-acq-v7.14-mappings` |
 | 报告脚本 | [g1-sku-report-discount.js](../g1-sku-report-discount.js)，与 [g1-sku-report.js](../g1-sku-report.js) 实现相同 |
-| 报告版本 | `v7.13.0` |
+| 报告版本 | `v7.14.0` |
 | 本地存储 | 沿用 v7.9 的三个 schema 1 键，模板结果写入既有 `g1.sku.mappings.v1`，无数据迁移 |
 
 1. 关闭旧 **G1 ACQ Ultra 75p**、**G1 ACQ**、**G1 ACQ Ultra 一折**、**G1 ACQ Ultra 试用**、独立 **G1 SKU Scan**、**G1 Pro Annual Test** 与其它改写副本。
-2. 在小火箭模块管理中添加上方 `v7.13.0` 地址，只启用 **G1 ACQ SKU 管理**。模块包含响应与报告脚本，无需单独添加。
-3. 重新连接小火箭，打开[本机报告](https://one.google.com/g1-sku-report)，核对 **本机脚本已接管** 与 **v7.13.0**，在所需模板卡片点击 **应用模板**。安装升级保留已有配置，不自动选择模板；Pro 卡片点击后启用两条月付 exact，停用旧 2TB 前缀与旧 exact 20TB → 同一 Gemini 目标，其他目标保留。
+2. 在小火箭模块管理中添加上方 `v7.14.0` 地址，只启用 **G1 ACQ SKU 管理**。模块包含响应与报告脚本，无需单独添加。
+3. 重新连接小火箭，打开[本机报告](https://one.google.com/g1-sku-report)，核对 **本机脚本已接管** 与 **v7.14.0**，在所需模板卡片点击 **应用模板**。安装升级保留已有配置，不自动选择模板；Pro 卡片点击后启用两条月付 exact，停用旧 2TB 前缀与旧 exact 20TB → 同一 Gemini 目标，其他目标保留。
 4. 退出已打开或缓存的方案，再进入 Google App 对应方案页；「1 元 Pro · 月付源核对」进入实际提供的 **Pro / AI 月付方案页**，不借用 20TB / 30TB 入口。
-5. 刷新报告，核对 **`test.version=g1-acq-v7.13-mappings`**、`test.mappingRevision` / `test.mappingUpdatedAt` / `test.mappingStatus` 与当前配置一致、`test.updatedAt` 为本次时间，再查看卡片本模板 / 每源次数和 **`test.matchedFrom`**。Pro 模板只计 `g1.ios.2tb.ai.m`、候选 `g1.ios.ai.2tb.m.ip_3mo_75p.acq` → `com.google.gemini.2tb.ai.m.3month_ip_99p` 的实际命中。报告徽标只表明报告版本，旧执行记录保持到新记录成功写入；未应用、等待、当前 0 次按第 4.1 节分别判断。
+5. 刷新报告，核对 **`test.version=g1-acq-v7.14-mappings`**、`test.mappingRevision` / `test.mappingUpdatedAt` / `test.mappingStatus` 与当前配置一致、`test.updatedAt` 为本次时间，再查看卡片本模板 / 每源次数和 **`test.matchedFrom`**。Pro 模板只计 `g1.ios.2tb.ai.m`、候选 `g1.ios.ai.2tb.m.ip_3mo_75p.acq` → `com.google.gemini.2tb.ai.m.3month_ip_99p` 的实际命中。报告徽标只表明报告版本，旧执行记录保持到新记录成功写入；未应用、等待、当前 0 次按第 4.1 节分别判断。
 
-安装入口与四个模块的 **8 个内部 `script-path`** 固定 `@v7.13.0`，旧固定链接需换新地址。历史 `v7.12.0` / `v7.11.0` / `v7.10.0` / `v7.9.0` / `v7.8.0` / `v7.7.0` / `v7.6.0` / `v7.5.0` / `v7.4.0` / `v7.3.0` / `v7.2.0` / `v7.1.0` / `v7.0.0` 和 `pro-annual-test-v1` / `pro-annual-test-v2` 标签保持原样；试用模块仍缺席，旧固定试用链接仍引用原版本。升级沿用三个 schema 1 键，保留已有映射、累计次数、最近 10 次响应和执行记录，不自动迁移配置或改默认，不要求清空记录。
+项目代码与新发布使用 [GitLab 仓库](https://gitlab.com/crhywun/g1-acq)和 [v7.14.0 Release](https://gitlab.com/crhywun/g1-acq/-/releases/v7.14.0)。迁移保留 Git 提交历史与 16 个旧标签；旧 GitHub PR 和贡献者链接保留为历史署名，旧 Issue / Release 页面数据未作完整恢复。
+
+安装入口与四个模块的 **8 个内部 `script-path`** 固定 GitLab Raw `v7.14.0`，旧固定链接需换新地址。历史 `v7.13.0` / `v7.12.0` / `v7.11.0` / `v7.10.0` / `v7.9.0` / `v7.8.0` / `v7.7.0` / `v7.6.0` / `v7.5.0` / `v7.4.0` / `v7.3.0` / `v7.2.0` / `v7.1.0` / `v7.0.0` 和 `pro-annual-test-v1` / `pro-annual-test-v2` 标签保持原样；试用模块仍缺席，旧固定试用链接仍引用原版本。升级沿用三个 schema 1 键，保留已有映射、累计次数、最近 10 次响应和执行记录，不自动迁移配置或改默认，不要求清空记录。
 
 [g1-acq-v7.sgmodule](../g1-acq-v7.sgmodule) 保留名称 **G1 ACQ**；[g1-pro-annual-test.sgmodule](../g1-pro-annual-test.sgmodule) 保留名称 **G1 Pro Annual Test** 和 `/ai?` 响应范围，均引用当前共享响应脚本与同一映射配置。[g1-sku-scan.sgmodule](../g1-sku-scan.sgmodule) 更新 pin 并保留报告请求体配置，[g1-sku-scan.js](../g1-sku-scan.js) 仍为 `pro-annual-test-v2`，只识别原有 `g1.*` / `com.google.one.*`，保持响应原文，没有模式或响应事件字段。[g1-pro-annual-test.js](../g1-pro-annual-test.js) 同样保留历史独立实现；主响应脚本的 Gemini 支持不改变这两个 legacy 文件。使用主入口时兼容入口保持关闭。
 
@@ -41,14 +43,14 @@ https://cdn.jsdelivr.net/gh/crhywun/g1-acq@v7.13.0/g1-acq-ultra-discount.sgmodul
 
 模块要处理 HTTPS 响应，需在当前使用的配置中启用解密并信任证书。
 
-1. 只启用第 1 节的 `v7.13.0` **G1 ACQ SKU 管理**，旧版用户先关闭旧模块并安装新地址，保持小火箭 VPN 连接。
+1. 只启用第 1 节的 `v7.14.0` **G1 ACQ SKU 管理**，旧版用户先关闭旧模块并安装新地址，保持小火箭 VPN 连接。
 2. 进入 **配置页 → 当前使用配置右侧的 (i) 图标 → HTTPS 解密**，打开解密开关。
 3. 已有可用且已受信任的 Shadowrocket 证书时直接沿用；尚未配置证书时，在该页生成并安装证书，再前往 iOS **设置 → 通用 → VPN 与设备管理** 完成描述文件安装。
 4. 首次配置证书时，前往 iOS **设置 → 通用 → 关于本机 → 证书信任设置**，开启对应 Shadowrocket 根证书的信任。
 5. 在当前配置的 **HTTPS 解密 hostname 列表**中核对 `one.google.com`。模块使用 `%APPEND%` 追加该域名；此处是 HTTPS 解密列表，不是 DNS Hosts。
 6. 更改模块开关、升级模块或更改解密配置后重新连接小火箭，再重新进入 Google App 的方案页面。
 
-[配置入口截图](../docs-config-entry-example.png)与 [README 安装步骤](../README.md#安装shadowrocket--小火箭)展示当前配置右侧的 `(i)` 入口；[Ultra 方案截图](../docs-ultra-plans-example.png)展示 20TB 入口示例。两图保留脱敏后的文件名与内容。MITM hostname 覆盖 `one.google.com` 整个域名，脚本读取与改写范围由下文的 URL 匹配限定。
+[配置入口截图](../docs-config-entry-example.png)与 [README 安装步骤](../README.md#使用教学)展示当前配置右侧的 `(i)` 入口；[Ultra 方案截图](../docs-ultra-plans-example.png)展示 20TB 入口示例。两图保留脱敏后的文件名与内容。MITM hostname 覆盖 `one.google.com` 整个域名，脚本读取与改写范围由下文的 URL 匹配限定。
 
 ## 3. 浏览方案，被动采集原始 SKU
 
@@ -101,7 +103,7 @@ https://cdn.jsdelivr.net/gh/crhywun/g1-acq@v7.13.0/g1-acq-ultra-discount.sgmodul
 3. 重复应用同一模板不产生重复规则，成功保存仍生成新 `revision`；模板结果为 `customized=true` / `custom`，即使目标等于内建默认。卡片 **当前规则一致** 比较当前启用规则；Pro 卡片要求两条月付 exact 均以模板目标启用，并且旧 2TB 前缀 → Gemini、旧 exact 20TB → Gemini 均未启用。仅一条 exact 一致或任一旧路由仍启用时不显示该标签。初始默认只对应 Ultra 75p 与 Pro 12个月两张一致卡片；一致标签不表示本次已点击保存或已实际改写响应。
 4. 模板合并与旧 Pro 规则停用先在副本中执行并统一校验，禁用规则也计入 **30 条**：满 30 条时更新已有项仍可成功；新增后超过 30 条时整次 400 失败、零写入，原配置保持完整，不留下部分模板或单独停用的旧规则。
 5. 旧页面修订或合并读取后、写入前发生冲突时返回 **409**，整次不保存，刷新核对最新规则后重试；读取、写入、回读失败返回 **503**，不显示保存成功，刷新核对实际配置后再提交。`invalid` 时先按第 7 节排查新旧脚本混装，确认当前版本下存储配置损坏后才显式恢复默认重建；`unavailable` 或缺少写入接口时也停用模板控件。
-6. 退出已打开或缓存的方案，再进入 Google App 对应方案；Pro 模板进入实际提供的 **Pro / AI 月付方案页**。核对 **`test.version=g1-acq-v7.13-mappings`**、`test.mappingRevision` / `test.mappingUpdatedAt` / `test.mappingStatus` 与当前配置一致、`test.updatedAt` 为本次时间，查看卡片本模板 / 每源次数和 **`test.matchedFrom` 的 `id` / `to`**。只有 `g1.ios.2tb.ai.m` 或候选 `g1.ios.ai.2tb.m.ip_3mo_75p.acq` → Gemini 目标才计入 Pro 模板。**报告版本、当前规则一致、模板已保存、下一响应实际应用、原生购买调用、App Store 面板与账户权益**分别核对，配置保存本身不重写采集与执行历史。
+6. 退出已打开或缓存的方案，再进入 Google App 对应方案；Pro 模板进入实际提供的 **Pro / AI 月付方案页**。核对 **`test.version=g1-acq-v7.14-mappings`**、`test.mappingRevision` / `test.mappingUpdatedAt` / `test.mappingStatus` 与当前配置一致、`test.updatedAt` 为本次时间，查看卡片本模板 / 每源次数和 **`test.matchedFrom` 的 `id` / `to`**。只有 `g1.ios.2tb.ai.m` 或候选 `g1.ios.ai.2tb.m.ip_3mo_75p.acq` → Gemini 目标才计入 Pro 模板。**报告版本、当前规则一致、模板已保存、下一响应实际应用、原生购买调用、App Store 面板与账户权益**分别核对，配置保存本身不重写采集与执行历史。
 
 五张卡片均按本模板原始来源和执行记录中明确保存的有效 `to` 统计；缺失或非法 `to` 不计入，JSON与历史表格的旧目标推断保持原样。exact 要求完整源相同，prefix 要求实际源符合该前缀规则；每条规则显示次数，总数按实际命中行只累加一次。其他模板的命中、相同源但不同目标、旧宽前缀产生的普通 2TB → Gemini 均不混入 Pro 计数，不使用全局 `test.hitCount` 替代。
 
@@ -150,7 +152,7 @@ https://cdn.jsdelivr.net/gh/crhywun/g1-acq@v7.13.0/g1-acq-ultra-discount.sgmodul
 
 | 执行字段 | 含义 |
 |---|---|
-| `test.version` / `test.mode` | 执行时版本与模式；本版 `g1-acq-v7.13-mappings`，正常配置下为 `discount75` 或 `custom`，配置出错时模式为空 |
+| `test.version` / `test.mode` | 执行时版本与模式；本版 `g1-acq-v7.14-mappings`，正常配置下为 `discount75` 或 `custom`，配置出错时模式为空 |
 | `test.mappingRevision` / `test.mappingUpdatedAt` / `test.mappingStatus` | 执行使用的配置修订、配置保存 UTC 时间、配置状态；旧记录缺失时不填入当前配置 |
 | `test.matchedFrom` | 每行保留 `{id, to, count, fallback}`，`to` 为实际目标，`count` 为该源次数；本版 `fallback=false` |
 | `test.target` / `test.targetOrigin` | 执行时启用且源恰为 `g1.ios.2tb.` 的前缀目标；默认来源 `user-specified`，手动配置为 `user-configured`，缺少该前缀则均为空；精确覆盖目标看各行 `to` |
@@ -164,12 +166,13 @@ https://cdn.jsdelivr.net/gh/crhywun/g1-acq@v7.13.0/g1-acq-ultra-discount.sgmodul
 
 `configuredTarget` / `mappingConfig.target` / `test.target` 仍沿用旧 `g1.ios.2tb.` 前缀摘要语义，不汇总两条月付 exact。应用 Pro 停用旧宽前缀 → Gemini 后，当前目标摘要可为空而两条 exact 正常工作；保留默认前缀 90p 时摘要仍为 90p，精确规则的 Gemini 目标看卡片与 `test.matchedFrom[].to`。新卡片只从既有执行数据派生计数，不新增 JSON 字段，也不改变 `annualHitCount` 的兼容语义。
 
-日志前缀 `[g1-acq]` 与运行版本 `g1-acq-v7.13-mappings` 用于定位本次执行，包含模式、映射状态 / 修订、`hits`、`annualHits`；逐行显示 `源 SKU → 实际目标 xN`。采集摘要保留 `status`、`addedCount`、`candidates`、`omittedCount`、`occurrences`、`saved=yes/no`，`saved=yes` 才表示该次记录成功写入。本版没有备用日志，旧 `fallback=实际完整目标编号` 与更早 `fallback=75p` 仍按历史读取。
+日志前缀 `[g1-acq]` 与运行版本 `g1-acq-v7.14-mappings` 用于定位本次执行，包含模式、映射状态 / 修订、`hits`、`annualHits`；逐行显示 `源 SKU → 实际目标 xN`。采集摘要保留 `status`、`addedCount`、`candidates`、`omittedCount`、`occurrences`、`saved=yes/no`，`saved=yes` 才表示该次记录成功写入。本版没有备用日志，旧 `fallback=实际完整目标编号` 与更早 `fallback=75p` 仍按历史读取。
 
 执行键保存最近一次 `/ai?` 检查，后续零命中或非文本也会更新；应用模板、编辑、删除、恢复规则和升级本身均不改写历史。旧目标推断使用固定默认 2TB 常量，不用新的 `configuredTarget` 回填。历史版本、来源与模式按下表保留：
 
 | 历史版本 | 保留的 2TB 目标 | 目标来源 | Ultra 与模式记录 |
 |---|---|---|---|
+| `g1-acq-v7.13-mappings` | 保留当时保存的目标，手动配置可与默认不同或为空 | 保留当时值 | 保留 `mode=discount75` / `custom`、原配置修订、实际 `to` 与 `fallback=false`；月付 exact 按当时规则与实际命中保留，不补造记录 |
 | `g1-acq-v7.12-mappings` / `g1-acq-v7.11-mappings` / `g1-acq-v7.10-mappings` / `g1-acq-v7.9-mappings` | 保留当时保存的目标，手动配置可与默认不同或为空 | 保留当时值 | 保留 `mode=discount75` / `custom`、原配置修订、实际 `to` 与 `fallback=false`；不按新模板补写；其中 v7.12 的旧 2TB 前缀 → Gemini、v7.11 的旧 20TB → Gemini 命中保留旧入口含义 |
 | `g1-acq-v7.8-75p` | `g1.2tb.ai.12months_ip_90p` | `user-specified` | `mode=discount75`，固定三个月 75p，`fallback=false` |
 | `g1-acq-v7.7-trial` | `g1.2tb.ai.12months_ip_90p` | `user-specified` | 已保存的 `mode=trial` 保留试用历史含义；默认 1个月试用、备用 90p 的实际行保留 |
@@ -195,7 +198,7 @@ https://cdn.jsdelivr.net/gh/crhywun/g1-acq@v7.13.0/g1-acq-ultra-discount.sgmodul
 
 ## 5. 本地管理页、JSON、存储与清理
 
-[本地报告](https://one.google.com/g1-sku-report)显示 **Google One SKU 管理**、**本机脚本已接管** 与 **v7.13.0**。页面由手机 Shadowrocket `http-request` 脚本生成，支持末尾 `/` 和 query，直接返回 HTML / JSON，不把请求交给 Google。HTML 仅用原生表单，无页面 JavaScript 或外部资源，也无网络上报。
+[本地报告](https://one.google.com/g1-sku-report)显示 **Google One SKU 管理**、**本机脚本已接管** 与 **v7.14.0**。页面由手机 Shadowrocket `http-request` 脚本生成，支持末尾 `/` 和 query，直接返回 HTML / JSON，不把请求交给 Google。HTML 仅用原生表单，无页面 JavaScript 或外部资源，也无网络上报。
 
 | 操作 | 结果 |
 |---|---|
@@ -232,7 +235,7 @@ https://cdn.jsdelivr.net/gh/crhywun/g1-acq@v7.13.0/g1-acq-ultra-discount.sgmodul
 
 | 当前报告 JSON 字段 | 含义 |
 |---|---|
-| `reportVersion` | 当前报告版本 `v7.13.0`，独立于实际采集与执行版本 |
+| `reportVersion` | 当前报告版本 `v7.14.0`，独立于实际采集与执行版本 |
 | `mappingConfig.status` | `default` / `custom` / `invalid` / `unavailable` |
 | `mappingConfig.revision` | 当前变更标识；未保存默认值为 `defaults-75p-v1`，每次成功保存生成新的 48 位小写十六进制修订；用于并发检查，不是认证令牌 |
 | `mappingConfig.updatedAt` | 当前配置保存的 UTC ISO 时间；未保存默认配置时为空 |
@@ -252,13 +255,13 @@ https://cdn.jsdelivr.net/gh/crhywun/g1-acq@v7.13.0/g1-acq-ultra-discount.sgmodul
 | `discount` | Ultra 三个月一折优先（历史模式） |
 | 空字符串、缺失或未知值 | 未记录 |
 
-采集与执行独立写入两键：`one.google.com/` 响应可更新采集，只有 `/ai?` 检查才更新执行；保存失败保留旧记录。因此当前配置、采集、执行的模式与时间分别核对。只有 `g1-acq-v7.13-mappings` 标为本版采集记录；`g1-acq-v7.12-mappings`、`g1-acq-v7.11-mappings`、`g1-acq-v7.10-mappings`、`g1-acq-v7.9-mappings`、`g1-acq-v7.8-75p`、v7.7 两入口、`g1-acq-v7.6` 和 `pro-annual-test-v2` 保留真实旧版本。未知版本或无记录显示“尚未保存本版采集响应记录”，旧记录缺少响应历史时不补造。
+采集与执行独立写入两键：`one.google.com/` 响应可更新采集，只有 `/ai?` 检查才更新执行；保存失败保留旧记录。因此当前配置、采集、执行的模式与时间分别核对。只有 `g1-acq-v7.14-mappings` 标为本版采集记录；`g1-acq-v7.13-mappings`、`g1-acq-v7.12-mappings`、`g1-acq-v7.11-mappings`、`g1-acq-v7.10-mappings`、`g1-acq-v7.9-mappings`、`g1-acq-v7.8-75p`、v7.7 两入口、`g1-acq-v7.6` 和 `pro-annual-test-v2` 保留真实旧版本。未知版本或无记录显示“尚未保存本版采集响应记录”，旧记录缺少响应历史时不补造。
 
 `scan.skus` 每项保留 `{id, count, lastSeen}`。升级继续保留累计记录与最近 10 次响应；事件本身没有模式字段，不套用当前 `scan.mode`。
 
 | 采集字段 | 含义 |
 |---|---|
-| `scan.version` | 实际采集版本；本版为 `g1-acq-v7.13-mappings`，旧记录保留原值 |
+| `scan.version` | 实际采集版本；本版为 `g1-acq-v7.14-mappings`，旧记录保留原值 |
 | `scan.mode` | 执行当时的配置模式 `discount75` / `custom`；配置出错时为空；历史模式与缺失值保留，不按当前入口推断 |
 | `scan.updatedAt` | 最近一次成功写入采集记录的 UTC 时间 |
 | `scan.scannedResponses` | 累计文字响应数；非文本不计入，原有含义不变 |
@@ -305,25 +308,25 @@ https://cdn.jsdelivr.net/gh/crhywun/g1-acq@v7.13.0/g1-acq-ultra-discount.sgmodul
 
 ## 7. 常见结果的判断
 
-**报告显示 v7.13.0，但应用 Gemini 目标后出现 `invalid` / `config-error`，先核对报告与响应是否混装旧版本。** 报告徽标只标识报告脚本，旧 v7.10 响应脚本会把 Gemini 命名空间判为无效；已保存的旧执行记录也会继续显示，需用本次时间与实际执行区分。
+**报告显示 v7.14.0，但应用 Gemini 目标后出现 `invalid` / `config-error`，先核对报告与响应是否混装旧版本。** 报告徽标只标识报告脚本，旧 v7.10 响应脚本会把 Gemini 命名空间判为无效；已保存的旧执行记录也会继续显示，需用本次时间与实际执行区分。
 
 1. 打开[JSON 导出](https://one.google.com/g1-sku-report?format=json)，保存当前规则与诊断，记录 `reportVersion`、`mappingConfig.status/revision`、`test.version/mappingStatus/mappingRevision/updatedAt`。报告提示最近执行版本旧时，先重新进入一次对应方案，刷新比较；仅保留旧时间的记录不证明旧 runtime 仍在执行。
-2. 只启用第 1 节 `@v7.13.0` 的 **G1 ACQ SKU 管理**，关闭旧模块、独立扫描器和手工添加的重复脚本。打开模块配置，确认响应与报告分别使用以下两个固定地址，再重新连接小火箭：
+2. 只启用第 1 节 GitLab Raw `v7.14.0` 的 **G1 ACQ SKU 管理**，关闭旧模块、独立扫描器和手工添加的重复脚本。打开模块配置，确认响应与报告分别使用以下两个固定地址，再重新连接小火箭：
 
    ```text
-   https://cdn.jsdelivr.net/gh/crhywun/g1-acq@v7.13.0/g1-acq-discount.js
-   https://cdn.jsdelivr.net/gh/crhywun/g1-acq@v7.13.0/g1-sku-report-discount.js
+   https://gitlab.com/crhywun/g1-acq/-/raw/v7.14.0/g1-acq-discount.js
+   https://gitlab.com/crhywun/g1-acq/-/raw/v7.14.0/g1-sku-report-discount.js
    ```
 
-   旧 `@v7.10.0` / `@v7.11.0` / `@v7.12.0` 固定地址需换新后更新模块；只更新报告脚本会留下旧响应 runtime。由旧教程或旧固定地址装入旧版的路径需要逐项检查，报告徽标不替代这一步。
+   旧 `@v7.10.0` / `@v7.11.0` / `@v7.12.0` / `@v7.13.0` 固定地址需换新后更新模块；只更新报告脚本会留下旧响应 runtime。由旧教程或旧固定地址装入旧版的路径需要逐项检查，报告徽标不替代这一步。
 3. 回到本地报告点击 **1 元 Pro · 月付源核对 → 应用模板**。核对 `exact` `g1.ios.2tb.ai.m` 与候选 `exact` `g1.ios.ai.2tb.m.ip_3mo_75p.acq` → `com.google.gemini.2tb.ai.m.3month_ip_99p` 均启用；旧 `prefix` `g1.ios.2tb.` → 同一 Gemini 目标、旧 `exact` `g1.ios.20tb.m.v2` → 同一 Gemini 目标均禁用，ID / 顺序 / 目标保留。其他目标包括前缀 90p、土区 20TB、75p 和手动 20TB 目标保持原值与启用状态。安装、普通 GET、重新连接均不自动完成这次配置保存，无需自动迁移或清空记录。
-4. 退出已打开或缓存的方案，再进入实际提供的 **Pro / AI 月付方案页**。刷新报告，确认 `test.version=g1-acq-v7.13-mappings`、执行修订 / 配置更新时间 / 状态与当前配置一致、`test.updatedAt` 为本次时间；在卡片逐条核对两个月付源次数，再在 `test.matchedFrom` 核对完整 `id` 与 Gemini `to`。旧普通 2TB → Gemini 命中不算作这张卡片命中。卡片等待表示尚无当前配置的新记录，当前 0 次表示本次响应未命中这两条规则；其他模板的命中不代替该结果。
+4. 退出已打开或缓存的方案，再进入实际提供的 **Pro / AI 月付方案页**。刷新报告，确认 `test.version=g1-acq-v7.14-mappings`、执行修订 / 配置更新时间 / 状态与当前配置一致、`test.updatedAt` 为本次时间；在卡片逐条核对两个月付源次数，再在 `test.matchedFrom` 核对完整 `id` 与 Gemini `to`。旧普通 2TB → Gemini 命中不算作这张卡片命中。卡片等待表示尚无当前配置的新记录，当前 0 次表示本次响应未命中这两条规则；其他模板的命中不代替该结果。
 5. 本次时间已更新但执行版本仍旧时，继续核对模块下载地址、重复响应脚本与实际开启的入口。时间未更新时，核对页面缓存、`/ai?` 响应、VPN、HTTPS 解密与日志 `saved=no` / `SKU collection unavailable`。原有 `scan.version` / `test.version` 历史值保留，不重标为当前版。
 6. 响应与报告已统一当前版、当前 `mappingConfig.status` 仍为 `invalid` 时，保存错误状态与已有规则备份。报告只返回固定错误，不回显损坏的存储原文；确认当前版仍判定 JSON / schema / 规则损坏后显式 **恢复默认**重建映射，再应用模板并从先前有效导出重建手动规则。该操作替换自定义规则，保留采集与执行历史；`unavailable` / 503 按实际存储读取、写入或回读反馈处理。Gemini 原生表单上限由 175 调为 178 是长 ID 边界修正，不作为短 Pro 目标失效的原因。
 
 | 观察结果 | 下一步 |
 |---|---|
-| Google 普通页、404，缺少本机标识 / `v7.13.0` / 编辑控件 | 核对新模块、VPN、当前配置 `(i) → HTTPS 解密`、`one.google.com` hostname 与证书信任，再粘贴完整报告 URL |
+| Google 普通页、404，缺少本机标识 / `v7.14.0` / 编辑控件 | 核对新模块、VPN、当前配置 `(i) → HTTPS 解密`、`one.google.com` hostname 与证书信任，再粘贴完整报告 URL |
 | 当前规则一致 / 模板已保存，但方案仍旧 | 保存仅作用于下一响应；Pro 重新进入实际提供的 Pro / AI 月付方案页，核对执行版本 / 修订 / 配置更新时间 / 状态、本次时间、卡片逐源数和 `test.matchedFrom` 的 `id` / `to` |
 | Pro 卡片无当前规则一致 | 核对两条月付 exact 是否都以 Gemini 目标启用，再核对旧 2TB 前缀 → Gemini、旧 exact 20TB → Gemini 是否仍启用；点击应用统一保存，其他目标保留 |
 | 卡片显示当前规则尚未应用此模板 | 当前规则与该模板不一致；历史命中不作为当前结果 |
@@ -333,7 +336,7 @@ https://cdn.jsdelivr.net/gh/crhywun/g1-acq@v7.13.0/g1-acq-ultra-discount.sgmodul
 | Pro 两条 exact 启用，但 configuredTarget 为空或仍显示 90p | 该字段仍是旧 2TB 前缀摘要；核对卡片逐源数与 matchedFrom 的实际目标 |
 | 模板合并超过 30 条 | 整次 400、零写入；删除不再使用的规则后重试；满 30 条时只更新已有项仍可成功 |
 | 当前 `custom`，执行仍为 `discount75` / `trial` / `discount` | 历史未改写；按版本、模式、时间核对新响应是否成功写入 |
-| 报告 `v7.13.0`，采集 / 执行仍为 `g1-acq-v7.12-mappings`、`g1-acq-v7.11-mappings`、`g1-acq-v7.10-mappings` 或更早 | 先按旧记录保留理解，重开方案再比时间；新时间仍旧版本时排查混装与重复入口 |
+| 报告 `v7.14.0`，采集 / 执行仍为 `g1-acq-v7.13-mappings`、`g1-acq-v7.12-mappings`、`g1-acq-v7.11-mappings`、`g1-acq-v7.10-mappings` 或更早 | 先按旧记录保留理解，重开方案再比时间；新时间仍旧版本时排查混装与重复入口 |
 | 采集模式已更新、执行仍旧 | 两键独立写入且范围不同，查看 `/ai?` 是否产生新执行记录 |
 | `invalid` / `config-error`，规则含 Gemini 目标 | 先按本节步骤统一报告与响应版本；确认当前版下配置损坏后，导出并显式恢复默认重建 |
 | `unavailable` 或 503 保存失败 | 核对本地存储状态；页面未声称保存成功，刷新查看实际配置 |
@@ -356,12 +359,12 @@ https://cdn.jsdelivr.net/gh/crhywun/g1-acq@v7.13.0/g1-acq-ultra-discount.sgmodul
 采集 / 测试时间（含时区）：[填写]
 iOS / Google App / Shadowrocket 版本：[填写]
 唯一开启的主模块：G1 ACQ SKU 管理
-主安装地址：https://cdn.jsdelivr.net/gh/crhywun/g1-acq@v7.13.0/g1-acq-ultra-discount.sgmodule
-实际模块地址 / 发布版本：[填写；当前 v7.13.0]
-预期响应版本：g1-acq-v7.13-mappings
+主安装地址：https://gitlab.com/crhywun/g1-acq/-/raw/v7.14.0/g1-acq-ultra-discount.sgmodule
+实际模块地址 / 发布版本：[填写；当前 v7.14.0]
+预期响应版本：g1-acq-v7.14-mappings
 旧模块与独立扫描器关闭情况：[填写实际状态]
 重新连接 / 重开方案时间：[填写]
-报告本机标识 / reportVersion：[填写实际显示；当前 v7.13.0]
+报告本机标识 / reportVersion：[填写实际显示；当前 v7.14.0]
 当前 configuredMode / configuredTarget：[填写实际值；默认 discount75 / g1.2tb.ai.12months_ip_90p]
 当前 mappingConfig.status / customized / error：[填写]
 当前 mappingConfig.revision / updatedAt（UTC）：[填写]

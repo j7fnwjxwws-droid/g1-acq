@@ -12,8 +12,8 @@ const ORIGIN = "https://one.google.com";
 const CONFIG_KEY = "g1.sku.mappings.v1";
 const SCAN_KEY = "g1.sku.scan.v1";
 const TEST_KEY = "g1.pro.annual.test.v1";
-const VERSION = "g1-acq-v7.13-mappings";
-const REPORT_VERSION = "v7.13.0";
+const VERSION = "g1-acq-v7.14-mappings";
+const REPORT_VERSION = "v7.14.0";
 const DEFAULT_REVISION = "defaults-75p-v1";
 const TARGET = "g1.2tb.ai.12months_ip_90p";
 const SOURCE = "g1.ios.2tb.fixture_monthly";
@@ -2250,7 +2250,8 @@ for (const variant of VARIANTS) {
   test("all five cards require matching execution version, revision, update time and mapping status", () => {
     const stale = [
       null,
-      { version: "g1-acq-v7.12-mappings" }, { version: VERSION + "-extra" }, { version: undefined },
+      { version: "g1-acq-v7.12-mappings" }, { version: "g1-acq-v7.13-mappings" },
+      { version: VERSION + "-extra" }, { version: undefined },
       { mappingRevision: "b".repeat(48) }, { mappingRevision: undefined },
       { mappingUpdatedAt: "2034-02-03T04:05:06.789Z" }, { mappingUpdatedAt: undefined },
       { mappingStatus: "default" }, { mappingStatus: "invalid" }, { mappingStatus: "unavailable" }, { mappingStatus: undefined }

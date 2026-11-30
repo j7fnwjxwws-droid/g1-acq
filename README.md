@@ -8,9 +8,11 @@
 
 项目同时提供原始 SKU 采集、手动映射和 JSON 导出，配置与记录保存在当前手机本地。
 
+代码与版本：[GitLab 仓库](https://gitlab.com/crhywun/g1-acq) · [v7.14.0 Release](https://gitlab.com/crhywun/g1-acq/-/releases/v7.14.0)。
+
 ## 内置替换模板
 
-当前版本 **v7.13.0** 内置以下五套模板，在管理页点击 **应用模板** 即可保存，无需编辑脚本。
+当前版本 **v7.14.0** 内置以下五套模板，在管理页点击 **应用模板** 即可保存，无需编辑脚本。
 
 | 模板 | 匹配方式 | 原始 SKU → 目标 SKU |
 |---|---|---|
@@ -55,7 +57,7 @@
 复制下面的固定版本模块地址：
 
 ```text
-https://cdn.jsdelivr.net/gh/crhywun/g1-acq@v7.13.0/g1-acq-ultra-discount.sgmodule
+https://gitlab.com/crhywun/g1-acq/-/raw/v7.14.0/g1-acq-ultra-discount.sgmodule
 ```
 
 **模块安装后使用的 SKU 管理页地址：** <https://one.google.com/g1-sku-report>
@@ -76,10 +78,10 @@ https://one.google.com/g1-sku-report
 ```
 
 1. 保持小火箭连接，在 Safari 地址栏粘贴上面的完整地址，进入 **SKU 管理页**。
-2. 确认页面显示 **本机脚本已接管 · v7.13.0**。
+2. 确认页面显示 **本机脚本已接管 · v7.14.0**。
 3. 找到 **预制映射模板**，点击所需卡片的 **应用模板**，等待保存成功提示。
 4. 重新进入 **Google App（彩色 G 图标）→ Google One 管理** 中对应的方案页：1 元 Pro 模板核对 Pro / AI 月付方案，土区模板核对 20TB 或 30TB 方案。
-5. 返回 Safari 刷新管理页，查看卡片的 **本模板命中次数**、每个原始 SKU 的次数和实际目标；最近执行版本应为 `g1-acq-v7.13-mappings`。
+5. 返回 Safari 刷新管理页，查看卡片的 **本模板命中次数**、每个原始 SKU 的次数和实际目标；最近执行版本应为 `g1-acq-v7.14-mappings`。
 6. 在对应方案进入订阅流程，核对 App Store 返回的商品、价格和周期。
 
 **应用模板先保存本机配置，下一次匹配的方案页响应才会读取新规则。** 已打开的方案页需要退出后重新进入；管理页的命中次数记录 HTTP 字符串替换，购买面板与账户权益另按手机实际结果核对。

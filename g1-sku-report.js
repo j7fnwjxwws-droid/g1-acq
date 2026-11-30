@@ -3,8 +3,8 @@
 
 (function () {
   var ROOT = "https://one.google.com/g1-sku-report";
-  var VERSION = "v7.13.0";
-  var COLLECTOR_VERSION = "g1-acq-v7.13-mappings";
+  var VERSION = "v7.14.0";
+  var COLLECTOR_VERSION = "g1-acq-v7.14-mappings";
   var MODE_NAMES = {
     discount75: "Ultra 三个月 75p（2.5折）",
     custom: "手动映射",
