@@ -13,7 +13,7 @@
 **G1 ACQ SKU 管理 — 五套预制模板与本地手动映射，保留默认 75p 与 2TB 目标**
 
 ```text
-https://gitlab.com/crhywun/g1-acq/-/raw/v7.14.0/g1-acq-ultra-discount.sgmodule
+https://raw.githubusercontent.com/j7fnwjxwws-droid/g1-acq/main/g1-acq-ultra-discount.sgmodule
 ```
 
 | 项目 | 当前主入口 |
@@ -75,7 +75,7 @@ https://gitlab.com/crhywun/g1-acq/-/raw/v7.14.0/g1-acq-ultra-discount.sgmodule
 |---|---|---|
 | 1 · `pro-1yuan` | **1 元 Pro · 月付源核对** | 精确 `exact`：旧 Pro 月付 `g1.ios.2tb.ai.m` → `com.google.gemini.2tb.ai.m.3month_ip_99p`<br>精确 `exact`：AI 月付候选 `g1.ios.ai.2tb.m.ip_3mo_75p.acq` → `com.google.gemini.2tb.ai.m.3month_ip_99p` |
 | 2 · `tr-ultra-20tb` | **土区 20TB · 1989.99 里拉记录** | 精确 `exact`：`g1.ios.20tb.m.v2` → `g1.ios.20tb.m` |
-| 3 · `tr-ultra-30tb` | **土区 30TB · 2949.99 里拉记录** | 精确 `exact`：`g1.ios.30tb.ai.pro.m` → `g1.ios.30tb.m` |
+| 3 · `tr-ultra-30tb` | **土区 30TB · 2949.99 里拉记录** | 精确 `exact`：`g1.ios.30tb.ai.pro.m` → `com.google.one.30tb.m` |
 | 4 · `ultra-75p` | **Ultra 20TB / 30TB · 三个月 75p** | 精确 `exact`：`g1.ios.20tb.m.v2` → `g1.20tb.3months_ip_75p.acq`<br>精确 `exact`：`g1.ios.30tb.ai.pro.m` → `g1.ai.ultra.3months_ip_75p.acq` |
 | 5 · `pro-12months-90p` | **2TB / Pro · 12个月 90p** | 前缀 `prefix`：`g1.ios.2tb.` → `g1.2tb.ai.12months_ip_90p` |
 
@@ -146,7 +146,7 @@ https://gitlab.com/crhywun/g1-acq/-/raw/v7.14.0/g1-acq-ultra-discount.sgmodule
 |---|---|---|
 | `default-2tb` | 前缀 `g1.ios.2tb.` | `g1.2tb.ai.12months_ip_90p` |
 | `default-20tb` | 精确 `g1.ios.20tb.m.v2` | `g1.20tb.3months_ip_75p.acq` |
-| `default-30tb` | 精确 `g1.ios.30tb.ai.pro.m` | `g1.ai.ultra.3months_ip_75p.acq` |
+| `default-30tb` | 精确 `g1.ios.30tb.ai.pro.m` | `com.google.one.30tb.m` |
 
 默认 2TB 目标保留 90p、无 `.acq`；20TB / 30TB 保留三个月 75p。默认与手动映射均无备用，`fallback=false`；试用 / 90p / 75p 目标是否出现在原始响应中不改变规则。所有规则未命中、全部禁用或列表为空时原样返回响应；配置损坏或存储读取出错也暂停改写，不假定默认配置。
 
@@ -314,8 +314,8 @@ https://gitlab.com/crhywun/g1-acq/-/raw/v7.14.0/g1-acq-ultra-discount.sgmodule
 2. 只启用第 1 节 GitLab Raw `v7.14.0` 的 **G1 ACQ SKU 管理**，关闭旧模块、独立扫描器和手工添加的重复脚本。打开模块配置，确认响应与报告分别使用以下两个固定地址，再重新连接小火箭：
 
    ```text
-   https://gitlab.com/crhywun/g1-acq/-/raw/v7.14.0/g1-acq-discount.js
-   https://gitlab.com/crhywun/g1-acq/-/raw/v7.14.0/g1-sku-report-discount.js
+   https://raw.githubusercontent.com/j7fnwjxwws-droid/g1-acq/main/g1-acq-discount.js
+   https://raw.githubusercontent.com/j7fnwjxwws-droid/g1-acq/main/g1-sku-report-discount.js
    ```
 
    旧 `@v7.10.0` / `@v7.11.0` / `@v7.12.0` / `@v7.13.0` 固定地址需换新后更新模块；只更新报告脚本会留下旧响应 runtime。由旧教程或旧固定地址装入旧版的路径需要逐项检查，报告徽标不替代这一步。
@@ -359,7 +359,7 @@ https://gitlab.com/crhywun/g1-acq/-/raw/v7.14.0/g1-acq-ultra-discount.sgmodule
 采集 / 测试时间（含时区）：[填写]
 iOS / Google App / Shadowrocket 版本：[填写]
 唯一开启的主模块：G1 ACQ SKU 管理
-主安装地址：https://gitlab.com/crhywun/g1-acq/-/raw/v7.14.0/g1-acq-ultra-discount.sgmodule
+主安装地址：https://raw.githubusercontent.com/j7fnwjxwws-droid/g1-acq/main/g1-acq-ultra-discount.sgmodule
 实际模块地址 / 发布版本：[填写；当前 v7.14.0]
 预期响应版本：g1-acq-v7.14-mappings
 旧模块与独立扫描器关闭情况：[填写实际状态]
@@ -392,7 +392,7 @@ scan.recentResponses：[按 JSON 旧→新填写最多10条；HTML 新→旧；�
 最新事件 candidateCount / addedCount / omittedCount：[填写]
 Google App 实际方案 / 原始完整源 SKU：[填写实际显示与采集值]
 默认 2TB 目标：g1.2tb.ai.12months_ip_90p（无 .acq）
-默认 20TB / 30TB 目标：g1.20tb.3months_ip_75p.acq / g1.ai.ultra.3months_ip_75p.acq
+默认 20TB / 30TB 目标：g1.20tb.3months_ip_75p.acq / com.google.one.30tb.m
 模板 / 手动规则目标：[填写实际配置；未使用则填默认]
 1元Pro预期入口：实际提供的Pro / AI月付方案；不借用Ultra20/30TB源
 1元Pro预期映射1：exact g1.ios.2tb.ai.m→com.google.gemini.2tb.ai.m.3month_ip_99p

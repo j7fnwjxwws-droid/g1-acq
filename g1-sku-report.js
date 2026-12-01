@@ -37,7 +37,7 @@ function createG1MappingConfig(store) {
     return [
       { id: "default-2tb", match: "prefix", from: SOURCE_PREFIX, to: "g1.2tb.ai.12months_ip_90p", enabled: true },
       { id: "default-20tb", match: "exact", from: "g1.ios.20tb.m.v2", to: "g1.20tb.3months_ip_75p.acq", enabled: true },
-      { id: "default-30tb", match: "exact", from: "g1.ios.30tb.ai.pro.m", to: "g1.ai.ultra.3months_ip_75p.acq", enabled: true }
+      { id: "default-30tb", match: "exact", from: "g1.ios.30tb.ai.pro.m", to: "com.google.one.30tb.m", enabled: true }
     ];
   }
 
@@ -65,7 +65,7 @@ function createG1MappingConfig(store) {
         title: "土区 30TB · 2949.99 里拉记录",
         description: "旧 iOS 30TB 编号；公开记录曾调起 2949.99 里拉报价，实际金额与周期查看 App Store。",
         rules: [
-          { match: "exact", from: "g1.ios.30tb.ai.pro.m", to: "g1.ios.30tb.m", enabled: true }
+          { match: "exact", from: "g1.ios.30tb.ai.pro.m", to: "com.google.one.30tb.m", enabled: true }
         ]
       },
       {
@@ -813,7 +813,7 @@ function createG1MappingConfig(store) {
     if (config.rules.length >= engine.limit) parts.push("<p class=note>已达到规则上限，删除一条后即可新增。</p>");
     parts.push("<form class=reset method=post action=\"" + ROOT + "\">" + revisionInput() +
       "<button type=submit name=action value=reset" + (!writable ? " disabled" : "") + ">恢复默认映射</button></form>",
-      "<p class=note>恢复默认会把当前规则替换为 2TB 12个月90p、20TB / 30TB 三个月75p三条内建规则；采集和执行历史保留。</p></section>");
+      "<p class=note>恢复默认会把当前规则替换为 2TB 12个月90p、20TB 三个月75p、30TB（com.google.one.30tb.m）三条内建规则；采集和执行历史保留。</p></section>");
     return parts.join("");
   }
   var latestScan = report.scan.recentResponses.length ?
@@ -822,7 +822,7 @@ function createG1MappingConfig(store) {
     "记录来自本版采集脚本；按响应时间与计数判断是否产生了新记录。" :
     report.scan.version ? "旧采集记录；尚未保存本版采集响应记录。" : "尚未保存本版采集响应记录。";
   var configuredOffers = config.mode === "discount75" ?
-    "当前默认的 20TB / 30TB 使用 Ultra 三个月 75p（2.5折），没有备用档。" :
+    "当前默认的 20TB 使用 Ultra 三个月 75p（2.5折），30TB 使用 com.google.one.30tb.m，没有备用档。" :
     config.mode === "custom" ? "当前使用手动映射，目标以映射管理中的启用规则为准。" : "当前映射配置未就绪，暂停改写。";
   var statuses = {
     "rewritten": "已执行字符串替换",

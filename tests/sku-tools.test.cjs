@@ -28,17 +28,17 @@ const MODE_LABELS = {
   custom: "手动映射"
 };
 const TWENTY_TARGET = "g1.20tb.3months_ip_75p.acq";
-const THIRTY_TARGET = "g1.ai.ultra.3months_ip_75p.acq";
+const THIRTY_TARGET = "com.google.one.30tb.m";
 const ULTRA_OFFERS = [
   "g1.20tb.1month_eft.acq", "g1.20tb.3months_ip_90p.acq", TWENTY_TARGET,
-  "g1.ai.ultra.1month_eft.acq", "g1.ai.ultra.3months_ip_90p.acq", THIRTY_TARGET
+  "g1.ai.ultra.1month_eft.acq", "g1.ai.ultra.3months_ip_90p.acq", "g1.ai.ultra.3months_ip_75p.acq"
 ];
 const VARIANTS = [
   { script: "g1-acq.js", report: "g1-sku-report.js" },
   { script: "g1-acq-discount.js", report: "g1-sku-report-discount.js" }
 ];
 const LEGACY_TWENTY_FALLBACK = TWENTY_TARGET;
-const LEGACY_THIRTY_FALLBACK = THIRTY_TARGET;
+const LEGACY_THIRTY_FALLBACK = "g1.ai.ultra.3months_ip_75p.acq";
 const source = Object.fromEntries(
   ["g1-acq.js", "g1-acq-discount.js", "g1-sku-scan.js", "g1-sku-report.js", "g1-sku-report-discount.js"].map(name =>
     [name, fs.readFileSync(path.join(root, name), "utf8")])
@@ -786,7 +786,7 @@ for (const variant of VARIANTS) {
         matchedFrom: [
           { id: TWENTY, to: oldMode === "trial" ? ULTRA_OFFERS[0] : ULTRA_OFFERS[1], count: 1, fallback: false },
           { id: SOURCE, to: TARGET, count: 1, fallback: false },
-          { id: THIRTY, to: oldMode === "trial" ? ULTRA_OFFERS[4] : THIRTY_TARGET, count: 1, fallback: true }
+          { id: THIRTY, to: oldMode === "trial" ? ULTRA_OFFERS[4] : LEGACY_THIRTY_FALLBACK, count: 1, fallback: true }
         ]
       };
       const storage = new Map([[SCAN_KEY, JSON.stringify(oldScan)], [TEST_KEY, JSON.stringify(oldTest)]]);
@@ -1126,10 +1126,10 @@ nodeTest("collector passes through on storage failure", () => {
   assert(result.logs.some(line => line.includes("saved=no")));
 });
 
-nodeTest("exactly four modules pin v7.14.0 and pair the retained entries with their reports", () => {
+nodeTest("exactly four modules pin main branch and pair the retained entries with their reports", () => {
   assert.equal(fs.existsSync(path.join(root, "g1-acq.sgmodule")), false);
   assert.equal(fs.existsSync(path.join(root, "g1-acq-ultra-trial.sgmodule")), false);
-  const scriptBase = "https://gitlab.com/crhywun/g1-acq/-/raw/v7.14.0/";
+  const scriptBase = "https://raw.githubusercontent.com/j7fnwjxwws-droid/g1-acq/main/";
   const modules = [
     { file: "g1-acq-ultra-discount.sgmodule", name: "G1 ACQ SKU 管理", script: "g1-acq-discount.js", report: "g1-sku-report-discount.js", allPaths: true },
     { file: "g1-acq-v7.sgmodule", name: "G1 ACQ", script: "g1-acq.js", report: "g1-sku-report.js", allPaths: true },
@@ -1144,7 +1144,7 @@ nodeTest("exactly four modules pin v7.14.0 and pair the retained entries with th
     if (entry.name) assert(module.split(/\r?\n/).includes("#!name=" + entry.name), entry.file);
     for (const script of scripts) {
       const url = script.match(/script-path=([^,\s]+)/)[1];
-      assert.match(url, /^https:\/\/gitlab\.com\/crhywun\/g1-acq\/-\/raw\/v7\.14\.0\/[a-z0-9.-]+\.js$/);
+      assert.match(url, /^https:\/\/raw\.githubusercontent\.com\/j7fnwjxwws-droid\/g1-acq\/main\/[a-z0-9.-]+\.js$/);
       assert.equal(url.slice(0, url.lastIndexOf("/") + 1), scriptBase);
       assert(fs.existsSync(path.join(root, url.split("/").at(-1))));
     }

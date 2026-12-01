@@ -24,7 +24,7 @@ const COM_SOURCE = "com.google.one.fixture_monthly";
 const CUSTOM_TARGET = "com.google.one.fixture_annual";
 const NEXT_TARGET = "g1.fixture.next_offer";
 const FIXED_TIME = "2026-11-23T07:40:06.325Z";
-const TURKEY_TARGET = "g1.ios.30tb.m";
+const TURKEY_TARGET = "com.google.one.30tb.m";
 const TURKEY_TWENTY_TARGET = "g1.ios.20tb.m";
 const TR_PRO_TARGET = "com.google.gemini.2tb.ai.m.3month_ip_99p";
 const GEMINI_NAMESPACE = "com.google.gemini.";
@@ -74,7 +74,7 @@ const PRESETS = [
 const DEFAULT_RULES = [
   { id: "default-2tb", match: "prefix", from: "g1.ios.2tb.", to: TARGET, enabled: true },
   { id: "default-20tb", match: "exact", from: TWENTY, to: "g1.20tb.3months_ip_75p.acq", enabled: true },
-  { id: "default-30tb", match: "exact", from: THIRTY, to: "g1.ai.ultra.3months_ip_75p.acq", enabled: true }
+  { id: "default-30tb", match: "exact", from: THIRTY, to: TURKEY_TARGET, enabled: true }
 ];
 const VARIANTS = [
   { script: "g1-acq.js", report: "g1-sku-report.js" },
@@ -1389,7 +1389,7 @@ for (const variant of VARIANTS) {
         assert(card.includes(rule.match === "exact" ? "完整 SKU" : "前缀"));
         assert(candidates.has(rule.to), "preset target belongs in the datalist");
       }
-      assert.equal(card.includes("当前规则一致"), ["ultra-75p", "pro-12months-90p"].includes(preset.id));
+      assert.equal(card.includes("当前规则一致"), ["tr-ultra-30tb", "pro-12months-90p"].includes(preset.id));
     }
     assert(!section.includes("1month_eft"));
     assert(!section.includes("3months_ip_90p"));
@@ -1459,18 +1459,18 @@ for (const variant of VARIANTS) {
 
   test("Pro and TR20 coexist in either order while Ultra75p and Pro12 switch only their own sources", () => {
     const twenty75 = DEFAULT_RULES[1].to;
-    const thirty75 = DEFAULT_RULES[2].to;
+    const thirty75 = presetById("ultra-75p").rules[1].to;
     const sequences = [
       [
-        { id: "pro-1yuan", pro: true, twenty: twenty75 },
-        { id: "tr-ultra-20tb", pro: true, twenty: TURKEY_TWENTY_TARGET },
-        { id: "ultra-75p", pro: true, twenty: twenty75 },
-        { id: "pro-1yuan", pro: true, twenty: twenty75 }
+        { id: "pro-1yuan", pro: true, twenty: twenty75, thirty: TURKEY_TARGET },
+        { id: "tr-ultra-20tb", pro: true, twenty: TURKEY_TWENTY_TARGET, thirty: TURKEY_TARGET },
+        { id: "ultra-75p", pro: true, twenty: twenty75, thirty: thirty75 },
+        { id: "pro-1yuan", pro: true, twenty: twenty75, thirty: thirty75 }
       ],
       [
-        { id: "tr-ultra-20tb", pro: false, twenty: TURKEY_TWENTY_TARGET },
-        { id: "pro-1yuan", pro: true, twenty: TURKEY_TWENTY_TARGET },
-        { id: "pro-12months-90p", pro: true, twenty: TURKEY_TWENTY_TARGET }
+        { id: "tr-ultra-20tb", pro: false, twenty: TURKEY_TWENTY_TARGET, thirty: TURKEY_TARGET },
+        { id: "pro-1yuan", pro: true, twenty: TURKEY_TWENTY_TARGET, thirty: TURKEY_TARGET },
+        { id: "pro-12months-90p", pro: true, twenty: TURKEY_TWENTY_TARGET, thirty: TURKEY_TARGET }
       ]
     ];
     for (const sequence of sequences) {
@@ -1482,7 +1482,7 @@ for (const variant of VARIANTS) {
         const history = [storage.get(SCAN_KEY), storage.get(TEST_KEY)];
         const changed = change(variant, storage, "preset", step.id);
         assertPresetRules(changed.config, presetById(step.id));
-        assert.deepEqual(changed.config.rules.slice(0, 3), [DEFAULT_RULES[0], { ...DEFAULT_RULES[1], to: step.twenty }, DEFAULT_RULES[2]]);
+        assert.deepEqual(changed.config.rules.slice(0, 3), [DEFAULT_RULES[0], { ...DEFAULT_RULES[1], to: step.twenty }, { ...DEFAULT_RULES[2], to: step.thirty }]);
         assert.deepEqual(changed.config.rules.slice(0, previousRules.length).map(rule => rule.id), previousRules.map(rule => rule.id));
         assert.equal(changed.config.rules.length, step.pro ? 5 : 3);
         if (step.pro) assertPresetRules(changed.config, presetById("pro-1yuan"));
@@ -1493,15 +1493,15 @@ for (const variant of VARIANTS) {
         const badges = {
           "pro-1yuan": step.pro,
           "tr-ultra-20tb": step.twenty === TURKEY_TWENTY_TARGET,
-          "tr-ultra-30tb": false,
-          "ultra-75p": step.twenty === twenty75,
+          "tr-ultra-30tb": step.thirty === TURKEY_TARGET,
+          "ultra-75p": step.twenty === twenty75 && step.thirty === thirty75,
           "pro-12months-90p": true
         };
         for (const [id, matches] of Object.entries(badges)) {
           assert.equal(presetCardText(changed.html, id).includes("当前规则一致"), matches, step.id + " -> " + id);
         }
         const values = [PRO_MONTHLY, AI_MONTHLY, SOURCE, OTHER_SOURCE, TWENTY, THIRTY];
-        const expected = [step.pro ? TR_PRO_TARGET : TARGET, step.pro ? TR_PRO_TARGET : AI_MONTHLY, TARGET, TARGET, step.twenty, thirty75];
+        const expected = [step.pro ? TR_PRO_TARGET : TARGET, step.pro ? TR_PRO_TARGET : AI_MONTHLY, TARGET, TARGET, step.twenty, step.thirty];
         const runtime = run(variant.script, { storage, body: JSON.stringify(values) });
         assert.deepEqual(JSON.parse(runtime.payload.body), expected, "Pro12 retains the exact monthly overrides");
         const data = exported(variant, storage).data;
@@ -1715,12 +1715,13 @@ for (const variant of VARIANTS) {
     const rules = DEFAULT_RULES.map((rule, index) => ({ ...rule, to: oldTargets[index], enabled: false }));
     const unrelated = exactRule();
     const storage = withConfig([...rules, unrelated]);
+    const ultraThirty = presetById("ultra-75p").rules[1].to;
     const expectedById = {
       "pro-1yuan": [TR_PRO_TARGET, TR_PRO_TARGET, SOURCE, TWENTY, THIRTY, CUSTOM_TARGET],
       "tr-ultra-20tb": [TR_PRO_TARGET, TR_PRO_TARGET, SOURCE, TURKEY_TWENTY_TARGET, THIRTY, CUSTOM_TARGET],
       "tr-ultra-30tb": [TR_PRO_TARGET, TR_PRO_TARGET, SOURCE, TURKEY_TWENTY_TARGET, TURKEY_TARGET, CUSTOM_TARGET],
-      "ultra-75p": [TR_PRO_TARGET, TR_PRO_TARGET, SOURCE, DEFAULT_RULES[1].to, DEFAULT_RULES[2].to, CUSTOM_TARGET],
-      "pro-12months-90p": [TR_PRO_TARGET, TR_PRO_TARGET, TARGET, DEFAULT_RULES[1].to, DEFAULT_RULES[2].to, CUSTOM_TARGET]
+      "ultra-75p": [TR_PRO_TARGET, TR_PRO_TARGET, SOURCE, DEFAULT_RULES[1].to, ultraThirty, CUSTOM_TARGET],
+      "pro-12months-90p": [TR_PRO_TARGET, TR_PRO_TARGET, TARGET, DEFAULT_RULES[1].to, ultraThirty, CUSTOM_TARGET]
     };
     let monthlyIds;
     for (const preset of PRESETS) {
@@ -1735,7 +1736,7 @@ for (const variant of VARIANTS) {
       assert.deepEqual(JSON.parse(response.payload.body), expectedById[preset.id]);
     }
     const config = exported(variant, storage).data.mappingConfig;
-    assert.deepEqual(config.rules.slice(0, 4), [...DEFAULT_RULES, unrelated]);
+    assert.deepEqual(config.rules.slice(0, 4), [DEFAULT_RULES[0], DEFAULT_RULES[1], { ...DEFAULT_RULES[2], to: ultraThirty }, unrelated]);
     assert(config.rules.every(rule => !oldTargets.includes(rule.to) && rule.to !== TURKEY_TARGET));
     assertPresetRules(config, presetById("pro-1yuan"));
     const reset = change(variant, storage, "reset");
@@ -1769,7 +1770,7 @@ for (const variant of VARIANTS) {
     const values = [SOURCE, OTHER_SOURCE, "g1.ios.2tb.deep.member", TWENTY, THIRTY, COM_SOURCE, "g1.ios.12tb.fixture", PRO_MONTHLY, AI_MONTHLY];
     const response = run(variant.script, { storage, body: JSON.stringify(values) });
     assert.deepEqual(JSON.parse(response.payload.body), ["g1.fixture.exact_override", TARGET, "g1.fixture.narrow_override",
-      DEFAULT_RULES[1].to, DEFAULT_RULES[2].to, COM_SOURCE, "g1.fixture.broad_override", TR_PRO_TARGET, TR_PRO_TARGET]);
+      DEFAULT_RULES[1].to, presetById("ultra-75p").rules[1].to, COM_SOURCE, "g1.fixture.broad_override", TR_PRO_TARGET, TR_PRO_TARGET]);
     assert(record(storage, TEST_KEY).matchedFrom.every(row => row.fallback === false));
     assert(presetCardText(htmlPage(variant, storage).payload.response.body, "pro-12months-90p").includes("当前规则一致"));
   });
@@ -1786,7 +1787,7 @@ for (const variant of VARIANTS) {
       assert.deepEqual(changed.config.rules.slice(0, 5).map(rule => rule.id), existing.map(rule => rule.id));
       assert.deepEqual(changed.config.rules.slice(5), fillers.slice(0, 25));
     }
-    assert.equal(run(variant.script, { storage, body: THIRTY }).payload.body, DEFAULT_RULES[2].to);
+    assert.equal(run(variant.script, { storage, body: THIRTY }).payload.body, presetById("ultra-75p").rules[1].to);
     const oneSlot = withConfig([DEFAULT_RULES[1], ...fillers,
       exactRule({ id: "last-filler", from: "g1.fixture.last_filler", enabled: false })]);
     const added = change(variant, oneSlot, "preset", "ultra-75p");
@@ -1853,7 +1854,7 @@ for (const variant of VARIANTS) {
     const stale = submit(variant, storage, old, "preset");
     assertRejected(stale, 409, before);
     assert.equal(formFor(stale.payload.response.body, "preset", "tr-ultra-30tb").fields.revision, latest.config.revision);
-    assert.equal(record(storage, CONFIG_KEY).rules.find(rule => rule.from === THIRTY).to, DEFAULT_RULES[2].to);
+    assert.equal(record(storage, CONFIG_KEY).rules.find(rule => rule.from === THIRTY).to, presetById("ultra-75p").rules[1].to);
   });
 
   test("preset merge reads and the final save read each reject intervening revisions", () => {
@@ -2047,15 +2048,16 @@ for (const variant of VARIANTS) {
   });
 
   test("preset consistency labels require every enabled pair and stay distinct from runtime evidence", () => {
+    const ultraThirty = { ...DEFAULT_RULES[2], to: presetById("ultra-75p").rules[1].to };
     for (const rules of [
       [DEFAULT_RULES[1]],
-      [DEFAULT_RULES[1], { ...DEFAULT_RULES[2], enabled: false }],
-      [DEFAULT_RULES[1], { ...DEFAULT_RULES[2], to: TURKEY_TARGET }],
-      [DEFAULT_RULES[1], DEFAULT_RULES[2]]
+      [DEFAULT_RULES[1], { ...ultraThirty, enabled: false }],
+      [DEFAULT_RULES[1], { ...ultraThirty, to: TURKEY_TARGET }],
+      [DEFAULT_RULES[1], ultraThirty]
     ]) {
       const storage = withConfig(rules);
       const html = htmlPage(variant, storage).payload.response.body;
-      const matches = rules.length === 2 && rules[1].enabled && rules[1].to === DEFAULT_RULES[2].to;
+      const matches = rules.length === 2 && rules[1].enabled && rules[1].to === ultraThirty.to;
       assert.equal(presetCardText(html, "ultra-75p").includes("当前规则一致"), matches);
       assert(!html.includes("最近一次映射执行已读取当前配置"));
     }
@@ -2176,7 +2178,8 @@ for (const variant of VARIANTS) {
     const html = htmlPage(variant, storage).payload.response.body;
     assertPresetExecution(html, "pro-1yuan", 2, [[PRO_MONTHLY, 1], [AI_MONTHLY, 1]]);
     assertPresetExecution(html, "pro-12months-90p", 3, [["g1.ios.2tb.", 3]]);
-    assertPresetExecution(html, "ultra-75p", 2, [[TWENTY, 1], [THIRTY, 1]]);
+    assertPresetExecution(html, "tr-ultra-30tb", 1, [[THIRTY, 1]]);
+    assertPresetExecution(html, "ultra-75p", "当前规则尚未应用此模板。");
   });
 
   test("v7.12 broad Pro records remain historical and read-only until the explicit two-source migration", () => {
@@ -2366,9 +2369,9 @@ for (const variant of VARIANTS) {
     run(variant.script, { storage, body: JSON.stringify(["g1.ios.2tb.m.3month_ip_75p", TWENTY, TWENTY, THIRTY]) });
     assert.equal(storage.has(CONFIG_KEY), false);
     const html = htmlPage(variant, storage).payload.response.body;
-    assertPresetExecution(html, "ultra-75p", 3, [[TWENTY, 2], [THIRTY, 1]]);
+    assertPresetExecution(html, "tr-ultra-30tb", 1, [[THIRTY, 1]]);
     assertPresetExecution(html, "pro-12months-90p", 1, [["g1.ios.2tb.", 1]]);
-    for (const id of ["pro-1yuan", "tr-ultra-20tb", "tr-ultra-30tb"]) assertPresetExecution(html, id, "当前规则尚未应用此模板。");
+    for (const id of ["pro-1yuan", "tr-ultra-20tb", "ultra-75p"]) assertPresetExecution(html, id, "当前规则尚未应用此模板。");
     const before = [...storage];
     const data = exported(variant, storage).data;
     assert.equal(data.mappingConfig.revision, DEFAULT_REVISION);

@@ -8,7 +8,7 @@
 
 项目同时提供原始 SKU 采集、手动映射和 JSON 导出，配置与记录保存在当前手机本地。
 
-代码与版本：[GitLab 仓库](https://gitlab.com/crhywun/g1-acq) · [v7.14.0 Release](https://gitlab.com/crhywun/g1-acq/-/releases/v7.14.0)。
+代码与版本：[GitHub 仓库](https://github.com/j7fnwjxwws-droid/g1-acq)（基于上游 [GitLab 仓库](https://gitlab.com/crhywun/g1-acq) `v7.14.0`）。
 
 ## 内置替换模板
 
@@ -18,13 +18,13 @@
 |---|---|---|
 | **1 元 Pro · 月付源核对** | 两条精确匹配 | `g1.ios.2tb.ai.m` → `com.google.gemini.2tb.ai.m.3month_ip_99p`<br>`g1.ios.ai.2tb.m.ip_3mo_75p.acq` → `com.google.gemini.2tb.ai.m.3month_ip_99p` |
 | **土区 20TB · 1989.99 里拉记录** | 精确匹配 | `g1.ios.20tb.m.v2` → `g1.ios.20tb.m` |
-| **土区 30TB · 2949.99 里拉记录** | 精确匹配 | `g1.ios.30tb.ai.pro.m` → `g1.ios.30tb.m` |
+| **土区 30TB · 2949.99 里拉记录** | 精确匹配 | `g1.ios.30tb.ai.pro.m` → `com.google.one.30tb.m` |
 | **Ultra 20TB / 30TB · 三个月 75p** | 两条精确匹配 | `g1.ios.20tb.m.v2` → `g1.20tb.3months_ip_75p.acq`<br>`g1.ios.30tb.ai.pro.m` → `g1.ai.ultra.3months_ip_75p.acq` |
 | **2TB / Pro · 12个月 90p** | 前缀匹配 | `g1.ios.2tb.` → `g1.2tb.ai.12months_ip_90p` |
 
 - **75p** 表示减免 75%、实付 25%（2.5折）；**90p** 表示减免 90%、实付 10%（一折）。
 - “1 元”和土区里拉金额用于标识优惠候选或公开报价记录；实际商品、金额与周期看本次 App Store 购买面板。1 元 Pro 的第二条源是已采集的 AI 月付候选，套餐身份待实机核对。
-- 首次安装且没有自定义配置时，默认使用 **20TB / 30TB 三个月 75p** 和 **2TB 12个月 90p**。选择其他模板需要在管理页点击应用；升级会保留已有配置。
+- 首次安装且没有自定义配置时，默认使用 **20TB 三个月 75p**、**30TB (`com.google.one.30tb.m`)** 和 **2TB 12个月 90p**。选择其他模板需要在管理页点击应用；升级会保留已有配置。
 
 ## 使用教学
 
@@ -57,7 +57,7 @@
 复制下面的固定版本模块地址：
 
 ```text
-https://gitlab.com/crhywun/g1-acq/-/raw/v7.14.0/g1-acq-ultra-discount.sgmodule
+https://raw.githubusercontent.com/j7fnwjxwws-droid/g1-acq/main/g1-acq-ultra-discount.sgmodule
 ```
 
 **模块安装后使用的 SKU 管理页地址：** <https://one.google.com/g1-sku-report>
